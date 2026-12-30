@@ -122,9 +122,17 @@ Hasil benchmark disimpan di `hasil/hasil_benchmark.csv`.
 
 ### Screenshot aplikasi
 
-> **TODO:** tempel screenshot dan penjelasannya di bagian ini. Simpan gambar di folder `screenshots/` lalu rujuk dengan `![keterangan](screenshots/nama-file.png)`.
->
-> Usulan: (1) tampilan menu utama, (2) hasil pengurutan Insertion Sort, (3) hasil pengurutan Merge Sort, (4) hasil verifikasi, (5) hasil benchmark.
+Menu
+<img width="543" height="170" alt="image" src="https://github.com/user-attachments/assets/d0f7d6b6-c2d8-4462-b926-61e6cd985ed5" />
+
+Insertion Sort
+<img width="1033" height="1008" alt="image" src="https://github.com/user-attachments/assets/f78ea362-29ca-4bf5-bf26-b99591414320" />
+
+Merge Sort
+<img width="1047" height="1002" alt="image" src="https://github.com/user-attachments/assets/555061d2-f377-4fb8-9ef9-7dff18030273" />
+
+Benchmark
+<img width="897" height="942" alt="image" src="https://github.com/user-attachments/assets/5d5a5e8e-4455-4a76-92b5-f988c9af5126" />
 
 ## Hasil Benchmark
 
