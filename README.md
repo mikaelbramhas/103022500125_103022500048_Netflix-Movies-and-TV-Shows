@@ -193,3 +193,51 @@ Menu 4 menjalankan pengujian otomatis: kasus batas (array kosong dan satu elemen
 4. Neapolitan, R., Naimipour, K. *Foundations of Algorithms*. D.C. Heath and Company, 1996.
 5. Materi kuliah Analisis Kompleksitas Algoritma, Fakultas Informatika, Telkom University.
 6. Oracle. *Java SE API Documentation: System.nanoTime()*.
+## Hasil Benchmark
+Pengujian dilakukan pada dataset `netflix_titles.csv` (atribut `tahunRilis`) menggunakan mode **Benchmark Penuh** (`n = 100` s.d. `100.000`; `ulangan = 5` untuk `n <= 10.000` dan `ulangan = 3` untuk `n >= 50.000`).
+
+### Ringkasan Utama
+- **Titik potong waktu:** Pada `n = 100`, `Insertion Sort` lebih cepat di semua skenario (`0.0149–0.0336 ms` vs `0.0371–0.0444 ms`). Mulai `n = 5.000` ke atas, `Merge Sort` konsisten lebih cepat di semua skenario.
+- **Lonjakan skala besar (`n = 100.000`):** Pada `TERBALIK`, `Insertion Sort` mencapai `24.032,8292 ms` (`4.596.816.269` perbandingan), sedangkan `Merge Sort` hanya `8,0326 ms` (`957.384` perbandingan).
+- **Kasus `HAMPIR_TERURUT`:** Meskipun jauh lebih cepat daripada `ACAK` dan `TERBALIK` untuk `Insertion Sort`, pertumbuhannya tetap melampaui `Merge Sort` mulai `n = 5.000` (`226,9652 ms` vs `11,1700 ms` di `n = 100.000`).
+
+### Tabel Hasil Benchmark
+
+| Ukuran (`n`) | Skenario | Algoritma | Waktu Median (ms) | Jumlah Perbandingan | Ulangan |
+| ---: | :--- | :--- | ---: | ---: | ---: |
+| 100 | HAMPIR_TERURUT | Insertion Sort | 0.0149 | 128 | 5 |
+| 100 | HAMPIR_TERURUT | Merge Sort | 0.0371 | 359 | 5 |
+| 100 | ACAK | Insertion Sort | 0.0241 | 2.258 | 5 |
+| 100 | ACAK | Merge Sort | 0.0444 | 536 | 5 |
+| 100 | TERBALIK | Insertion Sort | 0.0336 | 4.676 | 5 |
+| 100 | TERBALIK | Merge Sort | 0.0417 | 408 | 5 |
+| 1.000 | HAMPIR_TERURUT | Insertion Sort | 0.0607 | 5.642 | 5 |
+| 1.000 | HAMPIR_TERURUT | Merge Sort | 0.1255 | 5.104 | 5 |
+| 1.000 | ACAK | Insertion Sort | 1.1127 | 231.528 | 5 |
+| 1.000 | ACAK | Merge Sort | 0.1768 | 8.541 | 5 |
+| 1.000 | TERBALIK | Insertion Sort | 2.2972 | 461.066 | 5 |
+| 1.000 | TERBALIK | Merge Sort | 0.1304 | 5.924 | 5 |
+| 5.000 | HAMPIR_TERURUT | Insertion Sort | 0.7270 | 122.457 | 5 |
+| 5.000 | HAMPIR_TERURUT | Merge Sort | 0.5902 | 32.354 | 5 |
+| 5.000 | ACAK | Insertion Sort | 31.8943 | 5.757.587 | 5 |
+| 5.000 | ACAK | Merge Sort | 0.8845 | 54.319 | 5 |
+| 5.000 | TERBALIK | Insertion Sort | 64.8333 | 11.498.344 | 5 |
+| 5.000 | TERBALIK | Merge Sort | 0.5250 | 37.018 | 5 |
+| 10.000 | HAMPIR_TERURUT | Insertion Sort | 2.2846 | 436.814 | 5 |
+| 10.000 | HAMPIR_TERURUT | Merge Sort | 1.2778 | 69.744 | 5 |
+| 10.000 | ACAK | Insertion Sort | 126.5208 | 23.281.199 | 5 |
+| 10.000 | ACAK | Merge Sort | 1.8678 | 118.245 | 5 |
+| 10.000 | TERBALIK | Insertion Sort | 248.8024 | 45.978.196 | 5 |
+| 10.000 | TERBALIK | Merge Sort | 1.1474 | 79.344 | 5 |
+| 50.000 | HAMPIR_TERURUT | Insertion Sort | 53.0869 | 11.465.504 | 3 |
+| 50.000 | HAMPIR_TERURUT | Merge Sort | 5.4569 | 406.222 | 3 |
+| 50.000 | ACAK | Insertion Sort | 2.788.7249 | 572.657.704 | 3 |
+| 50.000 | ACAK | Merge Sort | 8.6206 | 702.569 | 3 |
+| 50.000 | TERBALIK | Insertion Sort | 5.532.1738 | 1.149.267.762 | 3 |
+| 50.000 | TERBALIK | Merge Sort | 5.4321 | 454.751 | 3 |
+| 100.000 | HAMPIR_TERURUT | Insertion Sort | 226.9652 | 46.241.490 | 3 |
+| 100.000 | HAMPIR_TERURUT | Merge Sort | 11.1700 | 862.908 | 3 |
+| 100.000 | ACAK | Insertion Sort | 12.403.2843 | 2.311.898.309 | 3 |
+| 100.000 | ACAK | Merge Sort | 25.1949 | 1.501.802 | 3 |
+| 100.000 | TERBALIK | Insertion Sort | 24.032.8292 | 4.596.816.269 | 3 |
+| 100.000 | TERBALIK | Merge Sort | 8.0326 | 957.384 | 3 |
