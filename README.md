@@ -226,7 +226,7 @@ Pengujian dilakukan pada dataset `netflix_titles.csv` (atribut `tahunRilis`) men
 - **Status:** Diterima.
 - **Konteks:** katalog diurutkan berdasarkan tahun rilis. Ada dua pola penggunaan: (a) judul baru ditambahkan sedikit demi sedikit ke katalog yang sudah terurut, dan (b) pengurutan ulang dari nol pada data besar atau acak.
 - **Keputusan:** kedua algoritma disediakan lewat `SortStrategy`.
-  - Gunakan **Insertion Sort** bila data hampir terurut atau pembaruan bersifat inkremental (sedikit elemen baru), bila n kecil (`[ISI: ambang n dari benchmark]`), atau bila memori sangat terbatas (O(1)).
+  - Gunakan **Insertion Sort** bila data hampir terurut atau pembaruan bersifat inkremental (sedikit elemen baru), bila n kecil (5.000), atau bila memori sangat terbatas (O(1)).
   - Gunakan **Merge Sort** untuk pengurutan ulang dari nol, data besar, data acak, atau urutan awal yang tidak diketahui, karena waktunya terjamin Θ(n log n).
 - **Konsekuensi:** Merge Sort membutuhkan memori tambahan O(n). Insertion Sort memburuk menjadi Θ(n²) bila asumsi "hampir terurut" tidak terpenuhi. Keduanya stabil, sehingga urutan judul dengan tahun sama tidak berubah. Strategy Pattern memungkinkan penambahan algoritma lain (misalnya hibrida) tanpa mengubah kode pemanggil.
 
