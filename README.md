@@ -123,15 +123,19 @@ Hasil benchmark disimpan di `hasil/hasil_benchmark.csv`.
 ### Screenshot aplikasi
 
 Menu
+
 <img width="543" height="170" alt="image" src="https://github.com/user-attachments/assets/d0f7d6b6-c2d8-4462-b926-61e6cd985ed5" />
 
 Insertion Sort
+
 <img width="1033" height="1008" alt="image" src="https://github.com/user-attachments/assets/f78ea362-29ca-4bf5-bf26-b99591414320" />
 
 Merge Sort
+
 <img width="1047" height="1002" alt="image" src="https://github.com/user-attachments/assets/555061d2-f377-4fb8-9ef9-7dff18030273" />
 
 Benchmark
+
 <img width="897" height="942" alt="image" src="https://github.com/user-attachments/assets/5d5a5e8e-4455-4a76-92b5-f988c9af5126" />
 
 ## Hasil Benchmark
@@ -186,7 +190,7 @@ Pengujian dilakukan pada dataset `netflix_titles.csv` (atribut `tahunRilis`) men
 
 ### Grafik waktu eksekusi terhadap ukuran data
 
-> **TODO:** buat grafik dari `hasil/hasil_benchmark.csv` (satu grafik per skenario atau satu grafik gabungan, sumbu Y boleh skala logaritmik), simpan di `screenshots/`, lalu sisipkan di sini.
+<img width="1172" height="400" alt="Screenshot 2026-12-30 113528" src="https://github.com/user-attachments/assets/265b668b-87c5-48ec-b4ca-44f91ff1a18a" />
 
 ## Kelas Kompleksitas Waktu
 
@@ -207,11 +211,9 @@ Pengujian dilakukan pada dataset `netflix_titles.csv` (atribut `tahunRilis`) men
 
 ## Analisis Perbandingan
 
-> **TODO:** setelah benchmark dijalankan, lengkapi bagian bertanda `[ISI]` dengan angka dari tabel hasil.
+**Kesesuaian dengan teori.** Pada data acak dan terbalik, waktu Insertion Sort naik sekitar 100 kali lipat ketika n naik 10 kali lipat (contoh: n = 10.000 ke 100.000, 248,80 ms ke 24.032,83 ms), sesuai pertumbuhan kuadratik Θ(n²). Waktu Merge Sort hanya naik sekitar 11 sampai 13 kali lipat pada kenaikan yang sama (1,87 ms ke 25,19 ms), sesuai Θ(n log n). Jumlah perbandingan mengikuti pola yang sama: pada data terbalik berukuran 100.000, Insertion Sort melakukan 4.596.816.269 perbandingan, mendekati n(n−1)/2, sedangkan Merge Sort hanya 957.384.
 
-**Kesesuaian dengan teori.** Pada data acak dan terbalik, waktu Insertion Sort naik sekitar 100 kali lipat ketika n naik 10 kali lipat (contoh: n = 10.000 ke 100.000, `[ISI: waktu]` ke `[ISI: waktu]`), sesuai pertumbuhan kuadratik Θ(n²). Waktu Merge Sort hanya naik sekitar 11 sampai 13 kali lipat pada kenaikan yang sama (`[ISI]` ke `[ISI]`), sesuai Θ(n log n). Jumlah perbandingan mengikuti pola yang sama: pada data terbalik berukuran 100.000, Insertion Sort melakukan `[ISI]` perbandingan, mendekati n(n−1)/2, sedangkan Merge Sort hanya `[ISI]`.
-
-**Pengaruh kondisi data.** Waktu Merge Sort relatif stabil di ketiga skenario karena bergantung pada n, bukan urutan awal. Insertion Sort sangat dipengaruhi urutan awal: data terbalik adalah yang paling lambat, data acak sekitar setengahnya, dan data hampir terurut jauh lebih cepat. Pada n kecil (100 sampai 1.000) Insertion Sort setara atau lebih cepat, karena tidak ada beban rekursi dan alokasi array bantu. Titik ketika Merge Sort mulai lebih cepat pada data hampir terurut berada di sekitar n = `[ISI]`.
+**Pengaruh kondisi data.** Waktu Merge Sort relatif stabil di ketiga skenario karena bergantung pada n, bukan urutan awal. Insertion Sort sangat dipengaruhi urutan awal: data terbalik adalah yang paling lambat, data acak sekitar setengahnya, dan data hampir terurut jauh lebih cepat. Pada n kecil (100 sampai 1.000) Insertion Sort setara atau lebih cepat, karena tidak ada beban rekursi dan alokasi array bantu. Titik ketika Merge Sort mulai lebih cepat pada data hampir terurut berada di sekitar n = 5.000.
 
 **Catatan tentang data.** Dataset hanya memiliki 74 tahun rilis yang berbeda sehingga banyak judul kembar tahunnya. Insertion Sort tidak menggeser elemen yang bernilai sama (sifat stabil), jadi pada data "terbalik" jumlah perbandingannya sedikit di bawah n(n−1)/2 (sekitar 92%), bukan tepat sama. Skenario "hampir terurut" juga bukan best case murni n − 1, karena 1% elemen di akhir tetap harus disisipkan, jadi pertumbuhannya tetap kuadratik dengan konstanta yang jauh lebih kecil.
 
